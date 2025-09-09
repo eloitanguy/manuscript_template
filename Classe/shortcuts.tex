@@ -1,0 +1,9 @@
+\newcommand{\R}{\mathbb{R}}
+
+%%% over-write a \cref colour
+\newcommand{\colourcref}[2]{%
+  \begingroup
+  \hypersetup{linkcolor=#1}
+  \cref{#2}%
+  \endgroup
+}

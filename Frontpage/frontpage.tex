@@ -1,0 +1,113 @@
+%%%%
+%%
+%%
+%%  Utiliser pdf latex
+%%
+%%
+%%%%
+\documentclass[12pt,a4paper]{article}
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{graphicx}
+\usepackage{fullpage}
+\usepackage{tikz}
+\usepackage{xcolor}
+
+\topmargin=-5mm
+\textwidth=150mm
+\oddsidemargin=0mm
+\textheight=250mm
+
+\AtBeginDocument{%
+  \setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in}%
+  \setlength{\evensidemargin}{\oddsidemargin}%
+  \setlength{\topmargin}{%
+    \dimexpr(\paperheight-\textheight)/2-\headheight-\headsep-1in}%
+}
+
+
+\begin{document}
+\thispagestyle{empty}
+
+% \begin{tikzpicture}[remember picture,overlay]
+%   \node[rotate=45,scale=4,text opacity=0.3,text=red] 
+%     at (current page.center) {SUBMISSION TO REVIEWERS};
+% \end{tikzpicture}%
+
+\vspace{-2cm}
+
+\voffset-10pt
+
+\noindent
+\hbox{\includegraphics[width=7cm]{logo_upcite.pdf}} 
+\hfill
+\hbox{\includegraphics[width=6cm]{logomap5.pdf}}
+\hfill
+
+
+\vspace{7mm}
+
+\begin{center}
+{\large\sc Université Paris Cité}\\
+\vspace*{0.2cm}
+École doctorale de Sciences Mathématiques de Paris Centre (ED 386)\\  
+\vspace*{0.4cm} 
+Laboratoire MAP5, UMR 8145 CNRS\\
+\end{center}
+
+\vspace{5mm}
+
+\noindent\rule{\linewidth}{1.5pt}
+\begin{center}
+{\large\bf <PhD Title>}
+\end{center}
+\noindent\rule{\linewidth}{1.5pt}
+
+\vspace{5mm}
+
+\begin{center}
+{par \large\bf\sc <Prénom NOM>}\\
+\vspace{10mm}
+{Thèse de doctorat de Mathématiques Appliquées}\\
+\vspace{5mm}
+{Dirigée par <{\sc Prénom NOM}> et <{\sc Prénom NOM}>}\\
+\end{center}
+ 
+\vspace{10mm}
+
+\noindent
+{\small \it Soutenue publiquement le <Date> devant un jury composé
+de: }\\
+
+\vspace{5mm}
+
+\hspace{-10mm}  % à la main pour mieux aligner le tableau
+% à mettre par ordre alphabétique
+\begin{tabular}{lll}
+{\sc   <Prénom NOM>} 
+& {\small <Titre Académique>, <Institution>} 
+& {\small <Rôle>}\\
+{\sc   <Prénom NOM>} 
+& {\small <Titre Académique>, <Institution>} 
+& {\small <Rôle>}\\
+{\sc   <Prénom NOM>} 
+& {\small <Titre Académique>, <Institution>} 
+& {\small <Rôle>}\\
+{\sc   <Prénom NOM>} 
+& {\small <Titre Académique>, <Institution>} 
+& {\small <Rôle>}\\
+{\sc   <Prénom NOM>} 
+& {\small <Titre Académique>, <Institution>} 
+& {\small <Rôle>}\\
+{\sc   <Prénom NOM>} 
+& {\small <Titre Académique>, <Institution>} 
+& {\small <Rôle>}\\
+{\sc   <Prénom NOM>} 
+& {\small <Titre Académique>, <Institution>} 
+& {\small <Rôle>}\\
+\end{tabular}
+
+\vfill
+\end{document}
+

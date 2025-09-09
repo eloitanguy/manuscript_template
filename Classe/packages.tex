@@ -1,0 +1,102 @@
+\usepackage{easymat}
+\usepackage{mathrsfs}
+\usepackage{verbatim}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{mathrsfs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.misc, positioning}
+\usetikzlibrary{arrows.meta}
+\usepackage{placeins}
+\usepackage{float}
+\usepackage{nicefrac}
+\usepackage{array}
+\usepackage{stmaryrd}
+\usepackage{braket}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{blkarray}
+\usepackage{arydshln}
+\usepackage[most]{tcolorbox}
+\usepackage{lmodern}
+\usepackage{tikz-cd}
+\usepackage{mathtools}
+\usepackage{todonotes}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{pythonhighlight}
+\setuptodonotes{fancyline, color=red!20, inline}
+\usepackage{kantlipsum}
+
+\setlength\dashlinedash{0.2pt}
+\setlength\dashlinegap{1.5pt}
+\setlength\arrayrulewidth{0.3pt}
+
+% Relative folder organisation
+\usepackage{import}
+
+%%% BibTex %%%
+\usepackage[
+    backend=biber,
+    uniquename=false,
+    bibencoding=utf8,
+    sorting=nyt,
+    doi=false, isbn=false, url=false,
+    style=alphabetic,
+    maxcitenames=2,
+    uniquelist=false,
+    maxbibnames=123,
+    backref=true,  % "cit on p. 2"
+    hyperref=true
+]{biblatex}
+
+% remove editors and e-print fields
+\DeclareSourcemap{
+  \maps[datatype=bibtex, overwrite]{
+    \map{
+      \step[fieldset=editor, null]
+    }
+  }
+}
+
+\AtBeginBibliography{%
+  \small  %\tiny  % or \footnotesize, \tiny, etc.
+  \setlength{\bibitemsep}{0.5em}  % space between items
+  \setlength{\bibhang}{1.5em}     % hanging indent
+  \setstretch{1.0}  % requires set space
+}
+
+\usepackage{adjustbox}
+\usepackage{pdfpages}
+
+%%% mathbb for more than upper-case letters
+\usepackage[bbgreekl]{mathbbol}
+\DeclareSymbolFont{bbold}{U}{bbold}{m}{n}
+\DeclareSymbolFontAlphabet{\mathbbold}{bbold}
+\DeclareSymbolFontAlphabet{\mathbb}{AMSb}%
+
+\usepackage{subcaption}  % sub figures
+
+% fix \boldsymbol{\ell}
+\SetSymbolFont{stmry}{bold}{U}{stmry}{m}{n}
+
+\usepackage[style=american]{csquotes}  % for bib latex babel
+\usepackage[nameinlink, capitalise]{cleveref}
+
+% algorithms
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\renewcommand{\thealgocf}{\thechapter.\arabic{algocf}}
+\usepackage{chngcntr}
+\counterwithin{algocf}{chapter}
+
+\usepackage{silence}
+\WarningFilter{everypage}{Functionality similar to this package}
+\WarningFilter{everypage}{You appear to be running a version of LaTeX}
+\WarningFilter{latexfont}{Font shape `TU/RobotoCondensedLight(0)/m/it'
+undefined}
+\WarningFilter{latexfont}{Some font shapes were not available}
+\WarningFilter{todonotes}{The length marginparwidth}

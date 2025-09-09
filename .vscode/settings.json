@@ -1,0 +1,80 @@
+{
+  // Disable compilation on Ctrl+S
+  "latex-workshop.latex.autoBuild.run": "never",
+
+  "latex-workshop.latex.tools": [
+    {
+      "name": "lualatex",
+      "command": "lualatex",
+      "args": [
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "%DOC%"
+      ]
+    },
+    {
+      "name": "biber",
+      "command": "biber",
+      "args": ["%DOCFILE%"]
+    },
+    {
+      "name": "lualatex-single",
+      "command": "lualatex",
+      "args": [
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "%DOC%"
+      ]
+    }
+  ],
+
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "LuaLaTeX ➞ Biber ➞ LuaLaTeX ×2",
+      "tools": ["lualatex", "biber", "lualatex", "lualatex"]
+    },
+    {
+      "name": "LuaLaTeX Single Pass",
+      "tools": ["lualatex-single"]
+    }
+  ],
+
+  "latex-workshop.latex.build.recipeDefault": "LuaLaTeX ➞ Biber ➞ LuaLaTeX ×2",
+
+  "latex-workshop.latex.message.ignore": [
+    "Package hyperref: Token not allowed in a PDF string"
+  ],
+  "cSpell.words": [
+    "arxiv",
+    "autograd",
+    "BGWB",
+    "Biber",
+    "boxrule",
+    "Chabane",
+    "Dissertate",
+    "eigh",
+    "ESAIM",
+    "externaldocument",
+    "frontmatter",
+    "frontpage",
+    "hyperref",
+    "ière",
+    "ières",
+    "kantlipsum",
+    "labelfont",
+    "omics",
+    "pdflatex",
+    "rainbowtoc",
+    "Rapportrice",
+    "Resnet",
+    "sectioncolor",
+    "slicedloss",
+    "staticmethod",
+    "Technische",
+    "texlive",
+    "textfont",
+    "Universität",
+    "unsqueeze"
+  ]
+}

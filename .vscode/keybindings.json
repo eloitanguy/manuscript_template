@@ -1,0 +1,15 @@
+// add to user keybindings! This file is not used by vscode
+[
+  {
+    "key": "f5",
+    "command": "latex-workshop.recipes",
+    "args": "LuaLaTeX ➞ Biber ➞ LuaLaTeX ×2",
+    "when": "editorTextFocus && editorLangId == 'latex'"
+  },
+  {
+    "key": "f4",
+    "command": "latex-workshop.recipes",
+    "args": "LuaLaTeX Single Pass",
+    "when": "editorTextFocus && editorLangId == 'latex'"
+  }
+]

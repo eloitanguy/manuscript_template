@@ -1,0 +1,134 @@
+% 	/!\ Compile with LuaLaTeX
+%	!TEX encoding = UTF-8 Unicode
+
+\documentclass{Dissertate}
+
+\input{fonts/fonts.tex}
+\input{Classe/packages.tex}
+\input{Classe/colors.tex}
+\input{Classe/shortcuts.tex}
+\input{Classe/theorem.tex}
+\input{Classe/localTOC.tex}
+\input{Classe/tags.tex}  % Color index on the side
+\input{Classe/rainbowtoc.tex}
+\addbibresource{all.bib}
+
+\begin{document}
+\setcounter{page}{1}
+\pagenumbering{roman}
+ 
+%	Front page, to be compiled beforehand 
+\includepdf{Frontpage/frontpage.pdf}
+  
+\lab  % front matter/lab.tex
+\abstractpage  % front matter/abstract (en, fr).tex
+\dedicationpage  % front matter/dedication.tex
+~\newpage
+\setcounter{tocdepth}{0}  % only parts and chapters for main TOC
+\rainbowtoc
+\acknowledgments  % front matter/thanks.tex
+
+\clearpage
+
+\OddChapter%
+
+\setcounter{page}{1}
+\pagenumbering{arabic}
+\restoregeometry
+    
+\renewcommand{\contentsname}{}
+\addtocounter{chapter}{-1}
+\setcounter{tocdepth}{2}  % sections and subsections for local TOC
+
+% Chapter 0
+\ChangeColor%
+\chapter{Introduction}
+\renewcommand{\theequation}{0.\arabic{equation}}  % equations eg (0.2)
+\renewcommand{\thefigure}{0.\arabic{figure}}  % figures eg (0.2)
+\ChapFrame%
+\LocalTOC%
+\subimport{Chapters/phd_intro/}{phd_intro_chapter.tex}\label{sec:chap_intro}
+\OddChapter%
+\clearpage
+
+% restore equation style to eg B.III.2
+\renewcommand{\theequation}{\thechapter.\arabic{equation}}
+% restore figure style to eg (B.III.2)
+\renewcommand{\thefigure}{\thechapter.\arabic{figure}}  
+
+% Part A
+\partpagetrue
+\partwithsummary{Title of Part A}{part1}{
+    \subimport{PartAddons/}{partA_summary.tex}}
+\OddChapter%
+\clearpage
+\partpagefalse
+
+% Chapter A.I
+\ChangeColor%
+\chapter{Title of Chapter A.I}\label{sec:chap_AI}
+\ChapFrame%
+\LocalTOC%
+\subimport{Chapters/chapAI/}{chapAI.tex}
+\OddChapter%
+\clearpage
+
+% Chapter A.2
+\ChangeColor%
+\chapter{Title of Chapter A.II}\label{sec:chap_AII}
+\ChapFrame%
+\LocalTOC%
+\subimport{Chapters/chapAII/}{chapAII.tex}
+\OddChapter%
+\clearpage
+
+% Chapter A.3
+\ChangeColor%
+\chapter{Title of Chapter A.III}\label{sec:chap_AIII}
+\ChapFrame%
+\LocalTOC%
+\subimport{Chapters/chapAIII/}{chapAIII.tex}
+\OddChapter%
+\clearpage
+
+% Part B
+\partpagetrue
+\partwithsummary{Title of Part B}{part2}{
+    \subimport{PartAddons/}{partB_summary.tex}}
+\OddChapter%
+\clearpage
+\partpagefalse
+
+% Chapter B.1
+\ChangeColor%
+\chapter{Title of Chapter B.I}\label{sec:chap_BI}
+\ChapFrame%
+\LocalTOC%
+\subimport{Chapters/chapBI/}{chapBI.tex}
+\OddChapter%
+\clearpage
+
+% Chapter B.2
+\ChangeColor%
+\chapter{Title of Chapter B.II}\label{sec:chap_BII}
+\ChapFrame%
+\LocalTOC%
+\subimport{Chapters/chapBII/}{chapBII.tex}
+\OddChapter%
+\clearpage
+
+% Future Directions
+\partpagetrue
+\ChangeColor%
+\phantomsection % for hyperref which wants a part anchor
+\pdfbookmark[-1]{Conclusion}{conclusion}
+\chapter*{Future Directions}
+\addcontentsline{toc}{chapter}{Future Directions}
+\ChapFrame%
+\subimport{Chapters/conclusion/}{conclusion_chapter.tex}
+\OddChapter%
+\clearpage
+
+\printbibliography
+
+\end{document}

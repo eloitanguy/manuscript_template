@@ -1,0 +1,31 @@
+\renewcommand{\cftsecfont}{\ROBC\color{\BoxColor}}
+\renewcommand{\cftsecpagefont}{\ROBC} 
+\renewcommand{\cftsubsecfont}{\ROBCL}
+\renewcommand{\cftsubsecpagefont}{\ROBCL} 
+\renewcommand{\cftsubsubsecfont}{\ROBCL}
+\renewcommand{\cftsubsubsecpagefont}{\ROBCL} 
+\renewcommand{\cftsecleader}{\tiny \color{\BoxColor} \cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecleader}{\hfill}
+\renewcommand{\cftsubsubsecleader}{\hfill}
+
+\makeatletter
+  \def\vhrulefill#1{\leavevmode\leaders\hrule\@height#1\hfill \kern\z@}
+\makeatother
+
+\newcommand\LocalTOC{%
+\vspace{-1cm}
+\textcolor{\BoxColor}{\vhrulefill{1pt}}
+\vspace{1cm}
+
+\begingroup
+\let\clearpage\relax
+\etocsettocstyle{\null}{}
+\vspace{-1.25cm}
+\hypersetup{hidelinks}
+\localtableofcontents*
+\endgroup
+
+\noindent\textcolor{\BoxColor}{\vhrulefill{1pt}}
+
+\vspace{0.5cm}
+  }

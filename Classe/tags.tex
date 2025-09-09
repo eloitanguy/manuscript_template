@@ -1,0 +1,103 @@
+% cSpell:disable
+\usepackage{background}
+\usetikzlibrary{positioning,calc}
+\usepackage{ifthen}
+%\usepackage{titleps}
+
+%\renewcommand{\chaptermark}[1]{\markboth{\thechapter. {\slshape{##1}}}{}}
+
+\def\tikzmark#1{\tikz[remember picture, overlay]\coordinate(#1);}
+
+\newcommand\OddChapter{%
+\ifthenelse{\isodd{\thepage}}
+{\newpage 
+\Framefalse
+\thispagestyle{empty}
+~
+\newpage
+\Frametrue
+}
+{
+}
+}
+
+% background common settings
+\SetBgScale{1}
+\SetBgAngle{0}
+\SetBgOpacity{1}
+\SetBgContents{}
+
+% auxiliary counter
+\newcounter{chapshift}
+\addtocounter{chapshift}{-1}
+
+
+\newif\ifFrame
+\Frametrue
+
+\newcommand\ChangeColor{%
+\stepcounter{chapshift}
+  }
+
+\def\BoxColorName#1{chapter#1}
+\newcommand\BoxColor{\BoxColorName{\thechapshift}}
+  
+\newcommand\ChapterColor{%
+\colorlet{chaptergrey}{\BoxColor}}
+
+
+% extract the first word of a string
+\makeatletter
+\newcommand{\firstword}[1]{%
+  \begingroup
+  \edef\@tempa{#1}%
+  \expandafter\@firstword\@tempa \@nil
+  \endgroup
+}
+\def\@firstword#1 #2\@nil{#1}
+\makeatother
+
+% the main command; the mandatory argument sets the color of the vertical box
+% 6 chapters total: (29.7-1) / 6 = 4.783 cm
+\pgfmathsetmacro{\sidelength}{4.783}  
+
+\makeatletter
+\newcommand\ChapFrame{%
+\AddEverypageHook{%
+  \ifFrame
+    \ifpartpage
+      \SetBgContents{}% <- No background on part pages
+    \else
+      \ifthenelse{\isodd{\thepage}}
+      {\SetBgContents{%
+        \begin{tikzpicture}[overlay,remember picture]
+        \node[fill=black!5,inner sep=2pt,rectangle,text width=0.4cm,
+          text height=297mm,align=center,anchor=north east] 
+        at ($ (current page.north east) + (-0cm,-0.5cm)$) 
+        {};
+        \node[fill=\BoxColor,inner sep=2pt,rectangle,text width=0.4cm,
+          text height=\sidelength cm,align=center,anchor=north east] 
+        at ($ (current page.north east) + (-0cm,-\sidelength*\thechapshift cm) + (-0cm,-1cm) + (-0cm,-0.5cm)$) 
+        {\rotatebox{90}{~\parbox[c][0.3cm][t]{\sidelength cm}{%
+          \centering\textcolor{white}{\ROBCL Chapter~\thechapter\;\; }}}};
+        \end{tikzpicture}}%
+      }
+      {\SetBgContents{%
+        \begin{tikzpicture}[overlay,remember picture]
+            \node[fill=black!5,inner sep=2pt,rectangle,text width=0.4cm,
+          text height=\paperheight,align=center,anchor=north west] 
+        at ($ (current page.north west) + (-0cm,-0.5cm)$) 
+        {};
+        \node[fill=\BoxColor,inner sep=2pt,rectangle,text width=0.4cm,
+          text height=\sidelength cm,align=center,anchor=north west] 
+        at ($ (current page.north west) + (-0cm,-\sidelength*\thechapshift cm) + (-0cm,-1cm) + (-0cm,-0.5cm)$) 
+        {\rotatebox{90}{~\parbox[c][0.3cm][t]{\sidelength cm}{%
+          \centering\textcolor{white}{\ROBCL Chapter~\thechapter\;\; }}}};
+        \end{tikzpicture}}
+      }
+    \bg@material%
+    \fi  % ifpartpage
+  \fi  % ifFrame
+}%
+}
+\makeatother

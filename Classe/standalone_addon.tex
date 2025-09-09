@@ -1,0 +1,56 @@
+\usepackage{hyperref}
+\usepackage[  left=2.5cm,
+right=2.5cm,
+top=1.5cm,
+bottom=2cm,
+a4paper
+]{geometry}
+
+\hypersetup{colorlinks=true, %set true if you want colored links
+    linktoc=all,     %set to all if you want both sections and subsections
+    % linked
+    linkcolor=blue,  %choose some color if you want links to stand out
+} \PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{naturalnames}{hyperref}
+
+\newcounter{chapter}
+\usepackage{amsmath}
+\numberwithin{equation}{chapter}
+
+\renewcommand{\thesection}{\thechapter.\arabic{section}}
+\renewcommand{\thesubsection}{\thechapter.\arabic{section}.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\thechapter.\arabic{section}.\arabic{subsection}.\arabic{subsubsection}}
+
+% load links from other chapters
+\usepackage{xr}
+
+\input{../../fonts/fonts.tex}
+\input{../../Classe/packages.tex}
+\input{../../Classe/shortcuts.tex}
+\input{../../Classe/theorem.tex}
+\addbibresource{../../all.bib}
+
+% set up an empty theorem environment to define dummy references
+\usepackage{aliascnt}
+\newaliascnt{temp}{chapter}
+\newenvironment{temp}{%
+  \refstepcounter{temp}% increment counter and make it ref-step
+  % no output here
+}{%
+  % no output here either
+}
+
+% Tell cleveref about the counter and its name
+\crefalias{temp}{temp}
+\crefname{temp}{TEMP}{TEMPs}
+\Crefname{temp}{TEMP}{TEMPs}
+
+% toc number spacing
+\usepackage{etoc}
+\usepackage[titles]{tocloft}
+\setlength{\cftsecnumwidth}{4em}
+\setlength{\cftsubsecnumwidth}{4em}
+
+% placeholder chapter colour
+\definecolor{BoxColorBlue}{HTML}{2196F3}
+\newcommand{\BoxColor}{BoxColorBlue}

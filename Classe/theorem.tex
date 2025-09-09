@@ -1,0 +1,264 @@
+\usepackage{amsthm}
+
+\newtheoremstyle{upright}   % Name of the style
+  {10pt}                    % Space above
+  {10pt}                    % Space below
+  {}                        % Body font (empty = \normalfont)
+  {}                        % Indent amount
+  {\bfseries}               % Theorem head font
+  {.}                       % Punctuation after theorem head
+  { }                       % Space after theorem head
+  {}                        % Theorem head spec
+
+\theoremstyle{upright}
+
+\tcbuselibrary{theorems}
+\definecolor{theoremblue}{HTML}{2196F3} % or any color you like
+
+\tcolorboxenvironment{theorem}{
+  enhanced jigsaw,
+  sharp corners,
+  colframe=\BoxColor,
+  colback=\BoxColor!5,
+  coltitle=black,
+  fonttitle=\bfseries,
+  borderline west={2pt}{0pt}{\BoxColor},
+  before skip=10pt,
+  after skip=10pt,
+  boxrule=0pt,
+  left=10pt,
+  right=10pt,
+  breakable
+}
+
+\tcolorboxenvironment{theorem*}{
+  enhanced jigsaw,
+  sharp corners,
+  colframe=\BoxColor,
+  colback=\BoxColor!5,
+  coltitle=black,
+  fonttitle=\bfseries,
+  borderline west={2pt}{0pt}{\BoxColor},
+  before skip=10pt,
+  after skip=10pt,
+  boxrule=0pt,
+  left=10pt,
+  right=10pt,
+  breakable
+}
+
+\tcolorboxenvironment{definition}{
+  enhanced jigsaw,
+  sharp corners,
+  colframe=\BoxColor,
+  colback=\BoxColor!5,
+  coltitle=black,
+  fonttitle=\bfseries,
+  borderline west={2pt}{0pt}{\BoxColor},
+  before skip=10pt,
+  after skip=10pt,
+  boxrule=0pt,
+  left=10pt,
+  right=10pt,
+  breakable
+}
+
+\tcolorboxenvironment{corollary}{
+  enhanced jigsaw,
+  sharp corners,
+  colframe=\BoxColor,
+  colback=\BoxColor!5,
+  coltitle=black,
+  fonttitle=\bfseries,
+  borderline west={2pt}{0pt}{\BoxColor},
+  before skip=10pt,
+  after skip=10pt,
+  boxrule=0pt,
+  left=10pt,
+  right=10pt,
+  breakable
+}
+
+\tcolorboxenvironment{prop}{
+  enhanced jigsaw,
+  sharp corners,
+  colframe=\BoxColor,
+  colback=\BoxColor!5,
+  coltitle=black,
+  fonttitle=\bfseries,
+  borderline west={2pt}{0pt}{\BoxColor},
+  before skip=10pt,
+  after skip=10pt,
+  boxrule=0pt,
+  left=10pt,
+  right=10pt,
+  breakable
+}
+
+\tcolorboxenvironment{prop*}{
+  enhanced jigsaw,
+  sharp corners,
+  colframe=\BoxColor,
+  colback=\BoxColor!5,
+  coltitle=black,
+  fonttitle=\bfseries,
+  borderline west={2pt}{0pt}{\BoxColor},
+  before skip=10pt,
+  after skip=10pt,
+  boxrule=0pt,
+  left=10pt,
+  right=10pt,
+  breakable
+}
+
+\tcolorboxenvironment{condition}{
+  enhanced jigsaw,
+  sharp corners,
+  colframe=\BoxColor,
+  colback=\BoxColor!5,
+  coltitle=black,
+  fonttitle=\bfseries,
+  borderline west={2pt}{0pt}{\BoxColor},
+  before skip=10pt,
+  after skip=10pt,
+  boxrule=0pt,
+  left=10pt,
+  right=10pt,
+  breakable
+}
+
+\tcolorboxenvironment{example}{
+  enhanced jigsaw,
+  sharp corners,
+  colframe=\BoxColor,
+  colback=\BoxColor!5,
+  coltitle=black,
+  fonttitle=\bfseries,
+  borderline west={2pt}{0pt}{\BoxColor},
+  before skip=10pt,
+  after skip=10pt,
+  boxrule=0pt,
+  left=10pt,
+  right=10pt,
+  breakable
+}
+
+\tcolorboxenvironment{lemma}{
+  enhanced jigsaw,
+  sharp corners,
+  colframe=\BoxColor,
+  colback=\BoxColor!5,
+  coltitle=black,
+  fonttitle=\bfseries,
+  borderline west={2pt}{0pt}{\BoxColor},
+  before skip=10pt,
+  after skip=10pt,
+  boxrule=0pt,
+  left=10pt,
+  right=10pt,
+  breakable
+}
+
+\tcolorboxenvironment{lemma*}{
+  enhanced jigsaw,
+  sharp corners,
+  colframe=\BoxColor,
+  colback=\BoxColor!5,
+  coltitle=black,
+  fonttitle=\bfseries,
+  borderline west={2pt}{0pt}{\BoxColor},
+  before skip=10pt,
+  after skip=10pt,
+  boxrule=0pt,
+  left=10pt,
+  right=10pt,
+  breakable
+}
+
+\tcolorboxenvironment{assumption}{
+  enhanced jigsaw,
+  sharp corners,
+  colframe=\BoxColor,
+  colback=\BoxColor!5,
+  coltitle=black,
+  fonttitle=\bfseries,
+  borderline west={2pt}{0pt}{\BoxColor},
+  before skip=10pt,
+  after skip=10pt,
+  boxrule=0pt,
+  left=10pt,
+  right=10pt,
+  breakable
+}
+
+\tcolorboxenvironment{remark}{
+  enhanced jigsaw,
+  sharp corners,
+  colframe=\BoxColor,
+  colback=\BoxColor!5,
+  coltitle=black,
+  fonttitle=\bfseries,
+  borderline west={2pt}{0pt}{\BoxColor},
+  before skip=10pt,
+  after skip=10pt,
+  boxrule=0pt,
+  left=10pt,
+  right=10pt,
+  breakable
+}
+
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem*{theorem*}{Theorem}
+\newtheorem{definition}{Definition}[chapter]
+\newtheorem{corollary}{Corollary}[chapter]
+\newtheorem{prop}{Proposition}[chapter]
+\newtheorem*{prop*}{Proposition}
+\crefname{prop}{Proposition}{Propositions}
+\newtheorem{condition}{Condition}[chapter]
+\crefname{condition}{Condition}{Conditions}
+\newtheorem{example}{Example}[chapter]
+\crefname{example}{Example}{Examples}
+
+\newtheorem*{lemma*}{Lemma}
+\newtheorem{lemma}{Lemma}[chapter]
+
+\newtheorem{assumption}{Assumption}[chapter]
+\crefname{assumption}{Assumption}{Assumptions}
+\newtheorem{remark}{Remark}[chapter]
+
+\crefname{algocf}{Algorithm}{Algorithms}
+
+%%% french
+\tcolorboxenvironment{lemme*}{
+  enhanced jigsaw,
+  sharp corners,
+  colframe=\BoxColor,
+  colback=\BoxColor!5,
+  coltitle=black,
+  fonttitle=\bfseries,
+  borderline west={2pt}{0pt}{\BoxColor},
+  before skip=10pt,
+  after skip=10pt,
+  boxrule=0pt,
+  left=10pt,
+  right=10pt,
+  breakable
+}
+\newtheorem*{lemme*}{Lemme}
+
+\tcolorboxenvironment{theoreme*}{
+  enhanced jigsaw,
+  sharp corners,
+  colframe=\BoxColor,
+  colback=\BoxColor!5,
+  coltitle=black,
+  fonttitle=\bfseries,
+  borderline west={2pt}{0pt}{\BoxColor},
+  before skip=10pt,
+  after skip=10pt,
+  boxrule=0pt,
+  left=10pt,
+  right=10pt,
+  breakable
+}
+\newtheorem*{theoreme*}{Théorème}  % cspell:disable-line 

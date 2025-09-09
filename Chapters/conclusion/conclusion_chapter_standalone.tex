@@ -1,0 +1,17 @@
+\documentclass[dvipsnames, a4paper, 11pt]{article}
+
+\input{../../Classe/standalone_addon.tex}
+\input{../../Classe/colors.tex}
+
+\begin{document}
+\input{../../Classe/dummy_labels.tex}
+\setcounter{chapter}{0}
+\renewcommand{\thechapter}{0}
+\renewcommand{\theequation}{0.\arabic{equation}}  % equations eg (0.2)
+\renewcommand{\thefigure}{0.\arabic{figure}}  % figures eg (0.2)
+
+\input{conclusion_chapter.tex}
+\clearpage
+\printbibliography
+
+\end{document}

@@ -1,0 +1,28 @@
+\newcommand{\PartColorName}[1]{part#1}   % convert part name to colour
+
+\newcounter{chaptoccolourcounter}
+\setcounter{chaptoccolourcounter}{-1}
+
+\newcounter{parttoccolourcounter}
+\setcounter{parttoccolourcounter}{0}
+
+\renewcommand*\cftchapfont{
+    \stepcounter{chaptoccolourcounter}
+    \color{\BoxColorName{\thechaptoccolourcounter}}\normalsize \ROBC}
+
+\renewcommand*\cftchappagefont{
+    \color{\BoxColorName{\thechaptoccolourcounter}}\ROBC}
+
+\renewcommand*\cftpartfont{
+    \stepcounter{parttoccolourcounter}
+    \color{\PartColorName{\theparttoccolourcounter}}\Large \ROBC}
+
+\renewcommand*\cftpartpagefont{
+    \color{\PartColorName{\theparttoccolourcounter}}\Large \ROBC}
+
+\newcommand{\rainbowtoc}{
+    \begingroup
+    \hypersetup{hidelinks}
+    \tableofcontents
+    \endgroup    
+}
