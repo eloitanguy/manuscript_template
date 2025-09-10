@@ -123,6 +123,6 @@ During each chapter, the template has a coloured sidebar defined by the macro
 
 To adjust the length of the sidebar, at line 62 in `Classe/tags.tex`, you can
 set the size (height) of the sidebar in each chapter. A possible formula for
-this is (29.7 - 1) / n_chapters where n_chapters is the number of chapters
+this is (29.7 - 2) / n_chapters where n_chapters is the number of chapters
 (including the intro but not the conclusion). 
 
